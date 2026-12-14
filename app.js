@@ -19,6 +19,7 @@
       coverSub: '京都鸭川西 · 小批量直火手冲',
       navMenu: '当季豆单',
       navReserve: '预约品鉴',
+      backToTop: '回到顶部',
       menuTitle: '当季直火手冲豆单',
       bean1Title: '耶加雪菲 · 沃卡村日晒',
       bean2Title: '粉红波旁 · 薇拉高原水洗',
@@ -30,6 +31,7 @@
       coverSub: '京都・鴨川西岸 ／ 小ロット直火ハンドドリップ',
       navMenu: '今季の豆',
       navReserve: '試飲のご予約',
+      backToTop: 'ページ上部へ',
       menuTitle: '今季の直火ハンドドリップ豆',
       bean1Title: 'イルガチェフェ・ウォカ村 ナチュラル',
       bean2Title: 'ピンクブルボン・ウィラ高原 ウォッシュド',
@@ -42,6 +44,8 @@
   const HTML_LANG = { zh: 'zh-CN', ja: 'ja' };
 
   const i18nNodes = Array.from(document.querySelectorAll('[data-i18n]'));
+  // Attribute-only labels (e.g. aria-label) translated without touching textContent.
+  const i18nAriaNodes = Array.from(document.querySelectorAll('[data-i18n-aria]'));
   // Subtrees that stay Chinese in this phase; in ja mode they get an explicit lang="zh-CN".
   const zhSubtreeNodes = Array.from(document.querySelectorAll('[data-zh-subtree]'));
   const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
@@ -81,6 +85,12 @@
       } else {
         el.setAttribute('lang', rootLang);
       }
+    });
+
+    i18nAriaNodes.forEach((el) => {
+      const value = dict[el.dataset.i18nAria];
+      if (value === undefined) return;
+      el.setAttribute('aria-label', value);
     });
 
     langButtons.forEach((btn) => {
@@ -536,6 +546,37 @@
   brandHome.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   });
+
+  // Back-to-top floating control: fades in once the cover has scrolled away.
+  const backToTop = document.getElementById('back-to-top');
+  if (backToTop) {
+    let toTopVisible = false;
+    let toTopRaf = 0;
+
+    const syncBackToTop = () => {
+      toTopRaf = 0;
+      const past = window.scrollY > window.innerHeight;
+      if (past !== toTopVisible) {
+        toTopVisible = past;
+        backToTop.classList.toggle('is-visible', past);
+      }
+    };
+
+    // Passive listener + rAF coalescing: never read layout inside the event handler itself.
+    window.addEventListener('scroll', () => {
+      if (!toTopRaf) toTopRaf = requestAnimationFrame(syncBackToTop);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (!toTopRaf) toTopRaf = requestAnimationFrame(syncBackToTop);
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+
+    syncBackToTop();
+  }
 
   // Native <dialog> controllers
   const reserveDialog = document.getElementById('reserve-dialog');
