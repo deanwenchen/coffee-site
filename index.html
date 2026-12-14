@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumo Roastery · 京都小批量直火手冲咖啡馆</title>
+  <meta name="description" content="Kumo Roastery 位于京都鸭川西畔百年町家，每日清晨三公斤小锅直火烘焙，以九十一度京都软水手冲当季单品。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage-loader" class="stage-loader" aria-live="polite">
+    <div class="loader-inner">
+      <span class="loader-wordmark">KUMO ROASTERY</span>
+      <span class="loader-note">正在展映京都町家胶片图层</span>
+    </div>
+  </div>
+
+  <!-- Minimal corner header: hidden & inert at p = 0, revealed cleanly once scrolling begins -->
+  <header id="corner-header" class="corner-header" inert>
+    <button type="button" id="brand-home" class="brand-wordmark" aria-label="返回顶部封面">
+      KUMO ROASTERY
+    </button>
+    <div class="header-actions">
+      <button type="button" class="btn-outline" data-open-dialog="menu-dialog">当季豆单</button>
+      <button type="button" class="btn-solid" data-open-dialog="reserve-dialog">预约品鉴</button>
+    </div>
+  </header>
+
+  <!-- Fixed 16:9 overscan parallax stage -->
+  <main class="stage" aria-label="Kumo Roastery 京都手冲咖啡馆视差故事">
+    <div class="stage-frame" id="stage-frame">
+
+      <!-- SCENE 1: Kyoto Machiya Morning Cover (Z-Sandwiched Monumental Title) -->
+      <section class="scene" id="scene-1" data-scene="1" aria-label="封面">
+        <img class="layer z-scene" id="s1-scene" src="assets/layers/s1-scene-3840.webp" alt="清晨暖阳下的京都町家烘焙咖啡馆外观" fetchpriority="high" />
+
+        <div class="cover-title-plane" id="s1-title-plane">
+          <div class="cover-title-lockup">
+            <h1 class="cover-title">KUMO ROASTERY</h1>
+            <p class="cover-sub">京都鸭川西 · 小批量直火手冲</p>
+          </div>
+        </div>
+
+        <img class="layer z-mid" id="s1-mid" src="assets/layers/s1-mid-3840.webp" alt="前景苔藓石灯笼与黑松盆景" fetchpriority="high" />
+        <img class="layer z-near" id="s1-near" src="assets/layers/s1-near-3840.webp" alt="前景蓝染麻布暖帘与清晨枫叶枝条" fetchpriority="high" />
+      </section>
+
+      <!-- SCENE 2: Cast-Iron Direct-Fire Roasting Craft -->
+      <section class="scene" id="scene-2" data-scene="2" aria-label="烘焙工艺">
+        <img class="layer z-scene" id="s2-scene" src="assets/layers/s2-scene-3840.webp" alt="京都烘焙室内的复古铸铁直火咖啡烘焙机与黄铜冷却盘" />
+        <img class="layer z-mid" id="s2-mid" src="assets/layers/s2-mid-3840.webp" alt="前景麻布生豆袋与木质生豆勺" />
+        <img class="layer z-near" id="s2-near" src="assets/layers/s2-near-3840.webp" alt="近景锤纹铜吊灯与老杉木门框" />
+      </section>
+
+      <!-- SCENE 3: 91C Hand Pour-Over Close-Up -->
+      <section class="scene" id="scene-3" data-scene="3" aria-label="手冲特写">
+        <img class="layer z-scene" id="s3-scene" src="assets/layers/s3-scene-3840.webp" alt="细口手冲壶向备前烧陶滤杯缓缓注水闷蒸特写" />
+        <img class="layer z-mid" id="s3-mid" src="assets/layers/s3-mid-3840.webp" alt="前景备前烧手冲品鉴杯与胡桃木杯托" />
+        <img class="layer z-near" id="s3-near" src="assets/layers/s3-near-3840.webp" alt="近景虚化粗陶咖啡豆罐与干枝轮廓" />
+      </section>
+
+      <!-- SCENE 4: Machiya Space & Moss Courtyard Aperture -->
+      <section class="scene" id="scene-4" data-scene="4" aria-label="空间氛围">
+        <img class="layer z-scene" id="s4-scene" src="assets/layers/s4-scene-3840.webp" alt="京都町家内庭青苔、石水钵与晨光枫影" />
+        <img class="layer z-mid" id="s4-mid" src="assets/layers/s4-mid-3840.webp" alt="前景缘侧杉木低凳与粗陶咖啡杯托盘" />
+        <img class="layer z-near" id="s4-near" src="assets/layers/s4-near-3840.webp" alt="近景百年町家老杉木镂空窗框" />
+      </section>
+
+      <!-- SCENE 5: Twilight Bar Finale & Reservation Invitation -->
+      <section class="scene" id="scene-5" data-scene="5" aria-label="暮色预约">
+        <img class="layer z-scene" id="s5-scene" src="assets/layers/s5-scene-3840.webp" alt="暮色暖灯下的京都桧木手冲吧台、手作陶杯与翻开的留言簿" />
+        <img class="layer z-mid" id="s5-mid" src="assets/layers/s5-mid-3840.webp" alt="前景桧木品鉴桌角与陶杯豆碟" />
+        <img class="layer z-near" id="s5-near" src="assets/layers/s5-near-3840.webp" alt="近景暖黄和纸灯笼与深色杉木门框" />
+      </section>
+
+      <!-- PHYSICAL TRANSITION WIPE LAYERS -->
+      <img class="layer z-wipe" id="wipe-12" src="assets/layers/wipe-12-3840.webp" alt="" aria-hidden="true" />
+      <img class="layer z-wipe" id="wipe-23" src="assets/layers/wipe-23-3840.webp" alt="" aria-hidden="true" />
+      <img class="layer z-wipe" id="wipe-34" src="assets/layers/wipe-34-3840.webp" alt="" aria-hidden="true" />
+      <img class="layer z-wipe z-wipe-left" id="wipe-45-left" src="assets/layers/wipe-45-left-3840.webp" alt="" aria-hidden="true" />
+      <img class="layer z-wipe z-wipe-right" id="wipe-45-right" src="assets/layers/wipe-45-right-3840.webp" alt="" aria-hidden="true" />
+    </div>
+
+    <!-- VIEWPORT-ANCHORED EDITORIAL COPY BEATS -->
+    <div class="copy-layer" aria-live="off">
+      <!-- Scene 2 Copy: Left sunlit cream plaster wall -->
+      <article class="story-beat beat-s2 ink-dark" id="beat-2">
+        <h2>小锅直火，每日清晨现烘</h2>
+        <p>每次只烘三公斤单品生豆，凭一爆声与焦糖香气拿捏下豆时刻。趁热倒入黄铜冷却盘急速降温，锁住浅中烘干净的柑橘与白花甜感。</p>
+      </article>
+
+      <!-- Scene 3 Copy: Upper-right deep walnut wall -->
+      <article class="story-beat beat-s3 ink-light" id="beat-3">
+        <h2>九十一度，细水慢冲茶感</h2>
+        <p>用京都软水搭配手拉坯陶滤杯，三段注水让现磨咖啡粉舒展呼吸。放慢流速换来清澈顺滑的口感，放凉后仍有饱满果酸与回甘。</p>
+      </article>
+
+      <!-- Scene 4 Copy: Left shaded ochre plaster wall inside window frame -->
+      <article class="story-beat beat-s4 ink-dark" id="beat-4">
+        <h2>百年町家，一院青苔光影</h2>
+        <p>老杉木窗框正对晨露未干的坪庭与石水钵，吧台只设六席，留足听水声与闻豆香的余地。</p>
+      </article>
+
+      <!-- Scene 5 Copy: Centered over deep twilight plaster wall -->
+      <article class="story-beat beat-s5 ink-light" id="beat-5">
+        <h2>留一席，品一杯京都现烘手冲</h2>
+        <p>每日九点半至十八点开放吧台品鉴，供应当季四款浅中烘单一产区豆。</p>
+        <p class="finale-meta">京都市中京区木屋町通二条下ル · 周二店休 · 吧台六席预约制</p>
+        <div class="finale-actions">
+          <button type="button" class="btn-amber" data-open-dialog="reserve-dialog">立即预约手冲席位</button>
+          <button type="button" class="btn-outline-light" data-open-dialog="menu-dialog">浏览当季豆单</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Scroll track spacer -->
+  <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
+
+  <!-- NATIVE DIALOG 1: Reservation Modal -->
+  <dialog id="reserve-dialog" class="kumo-dialog" aria-labelledby="reserve-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h2 id="reserve-title">预约吧台手冲席位</h2>
+          <p class="dialog-lead">Kumo Roastery 吧台共设六席，每场品鉴约 60 分钟，含两杯当季手冲与烘焙豆带走九折礼遇。</p>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭预约窗口">&times;</button>
+      </div>
+
+      <form id="reserve-form" class="reserve-form" method="dialog">
+        <div class="form-grid">
+          <label class="field">
+            <span>品鉴日期</span>
+            <input type="date" id="res-date" name="date" required />
+          </label>
+
+          <label class="field">
+            <span>入席时段</span>
+            <select id="res-slot" name="slot" required>
+              <option value="09:30 早场晨光">09:30 早场晨光</option>
+              <option value="13:30 午后庭院">13:30 午后庭院</option>
+              <option value="16:30 暮色暖灯">16:30 暮色暖灯</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>同行人数</span>
+            <select id="res-guests" name="guests" required>
+              <option value="1 位">1 位（吧台单席）</option>
+              <option value="2 位" selected>2 位（吧台邻席）</option>
+              <option value="3 位">3 位（吧台连席）</option>
+              <option value="4 位">4 位（窗边缘侧席）</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>偏爱风味豆款</span>
+            <select id="res-bean" name="bean">
+              <option value="耶加雪菲 沃卡日晒（白桃 · 茉莉）">耶加雪菲 沃卡日晒（白桃 · 茉莉）</option>
+              <option value="哥伦比亚 粉红波旁水洗（血橙 · 乌龙）">哥伦比亚 粉红波旁水洗（血橙 · 乌龙）</option>
+              <option value="巴拿马 波奎特艺伎（佛手柑 · 蜂蜜）">巴拿马 波奎特艺伎（佛手柑 · 蜂蜜）</option>
+              <option value="京都冬日季节拼配（烤杏仁 · 红糖）">京都冬日季节拼配（烤杏仁 · 红糖）</option>
+              <option value="到店由烘焙师推荐">到店由烘焙师推荐</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>您的称呼</span>
+            <input type="text" id="res-name" name="name" placeholder="例如：林先生 / Sato" required />
+          </label>
+
+          <label class="field">
+            <span>联系邮箱或电话</span>
+            <input type="text" id="res-contact" name="contact" placeholder="name@example.com 或手机号" required />
+          </label>
+        </div>
+
+        <label class="field field-full">
+          <span>口味备注（选填）</span>
+          <textarea id="res-note" name="note" rows="2" placeholder="如偏好冰手冲、低因选项或对坚果过敏等"></textarea>
+        </label>
+
+        <div class="dialog-foot">
+          <span class="dialog-address">京都市中京区木屋町通二条下ル</span>
+          <button type="submit" class="btn-amber">确认预约席位</button>
+        </div>
+      </form>
+
+      <div id="reserve-receipt" class="reserve-receipt" hidden>
+        <h3>预约席位已为您留好</h3>
+        <p id="receipt-summary"></p>
+        <div class="receipt-code" id="receipt-code"></div>
+        <div class="dialog-foot">
+          <button type="button" class="btn-outline" id="reserve-edit-btn">修改预约信息</button>
+          <button type="button" class="btn-solid" data-close-dialog>完成并返回</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 2: Seasonal Coffee Menu Modal -->
+  <dialog id="menu-dialog" class="kumo-dialog" aria-labelledby="menu-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h2 id="menu-title">当季直火手冲豆单</h2>
+          <p class="dialog-lead">全部豆款于京都町家店内的三公斤铸铁机每日现烘，养豆五日后上吧台出品。</p>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭豆单窗口">&times;</button>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <h3>耶加雪菲 · 沃卡村日晒</h3>
+            <span class="menu-price">¥1,100</span>
+          </div>
+          <p class="menu-meta">埃塞俄比亚 · 浅烘 · 91°C 备前烧滤杯</p>
+          <p class="menu-notes">成熟白桃、新鲜茉莉花与温和红茶尾韵，降温后甜感饱满。</p>
+          <button type="button" class="menu-pick" data-pick-bean="耶加雪菲 沃卡日晒（白桃 · 茉莉）">选这款预约</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <h3>粉红波旁 · 薇拉高原水洗</h3>
+            <span class="menu-price">¥1,200</span>
+          </div>
+          <p class="menu-meta">哥伦比亚 · 浅中烘 · 90°C 细水流</p>
+          <p class="menu-notes">血橙、青柠皮与冻顶乌龙茶感，入口清脆利落。</p>
+          <button type="button" class="menu-pick" data-pick-bean="哥伦比亚 粉红波旁水洗（血橙 · 乌龙）">选这款预约</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <h3>波奎特 · 高海拔水洗艺伎</h3>
+            <span class="menu-price">¥1,800</span>
+          </div>
+          <p class="menu-meta">巴拿马 · 浅烘 · 92°C 三段闷蒸</p>
+          <p class="menu-notes">佛手柑、橙花与野花蜂蜜，香气通透绵长。</p>
+          <button type="button" class="menu-pick" data-pick-bean="巴拿马 波奎特艺伎（佛手柑 · 蜂蜜）">选这款预约</button>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <h3>京都冬日 · 町家季节拼配</h3>
+            <span class="menu-price">¥950</span>
+          </div>
+          <p class="menu-meta">危地马拉与巴西 · 中烘 · 88°C 慢萃</p>
+          <p class="menu-notes">烤杏仁、黑糖焦糖与柔和黑巧，温暖圆润适合午后慢饮。</p>
+          <button type="button" class="menu-pick" data-pick-bean="京都冬日季节拼配（烤杏仁 · 红糖）">选这款预约</button>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <span class="dialog-address">100g 熟豆伴手礼同步供应</span>
+        <button type="button" class="btn-amber" data-open-dialog="reserve-dialog">直接预约品鉴</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
