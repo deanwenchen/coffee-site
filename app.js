@@ -12,6 +12,113 @@
   const header = document.getElementById('corner-header');
   const brandHome = document.getElementById('brand-home');
 
+  // Bilingual UI: zh-CN is the default; brand wordmark stays untranslated.
+  const I18N = {
+    zh: {
+      docTitle: 'Kumo Roastery · 京都小批量直火手冲咖啡馆',
+      coverSub: '京都鸭川西 · 小批量直火手冲',
+      navMenu: '当季豆单',
+      navReserve: '预约品鉴',
+      menuTitle: '当季直火手冲豆单',
+      bean1Title: '耶加雪菲 · 沃卡村日晒',
+      bean2Title: '粉红波旁 · 薇拉高原水洗',
+      bean3Title: '波奎特 · 高海拔水洗艺伎',
+      bean4Title: '京都冬日 · 町家季节拼配',
+    },
+    ja: {
+      docTitle: 'Kumo Roastery · 京都・小ロット直火ハンドドリップの珈琲店',
+      coverSub: '京都・鴨川西岸 ／ 小ロット直火ハンドドリップ',
+      navMenu: '今季の豆',
+      navReserve: '試飲のご予約',
+      menuTitle: '今季の直火ハンドドリップ豆',
+      bean1Title: 'イルガチェフェ・ウォカ村 ナチュラル',
+      bean2Title: 'ピンクブルボン・ウィラ高原 ウォッシュド',
+      bean3Title: 'ボケテ・高標高ウォッシュド ゲイシャ',
+      bean4Title: '京都の冬・町家シーズナルブレンド',
+    },
+  };
+  const LANG_STORAGE_KEY = 'kumo.lang';
+  const SUPPORTED_LANGS = ['zh', 'ja'];
+  const HTML_LANG = { zh: 'zh-CN', ja: 'ja' };
+
+  const i18nNodes = Array.from(document.querySelectorAll('[data-i18n]'));
+  // Subtrees that stay Chinese in this phase; in ja mode they get an explicit lang="zh-CN".
+  const zhSubtreeNodes = Array.from(document.querySelectorAll('[data-zh-subtree]'));
+  const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+
+  function getStoredLang() {
+    try {
+      const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+      return SUPPORTED_LANGS.indexOf(stored) !== -1 ? stored : 'zh';
+    } catch (err) {
+      return 'zh';
+    }
+  }
+
+  function applyLanguage(code) {
+    const dict = I18N[code] || I18N.zh;
+    const rootLang = HTML_LANG[code] || HTML_LANG.zh;
+    document.documentElement.lang = rootLang;
+
+    // Remaining Chinese copy must not be announced as Japanese: mark those
+    // subtrees explicitly, and clear the override back in zh mode.
+    zhSubtreeNodes.forEach((el) => {
+      if (code === 'zh') {
+        el.removeAttribute('lang');
+      } else {
+        el.setAttribute('lang', 'zh-CN');
+      }
+    });
+
+    i18nNodes.forEach((el) => {
+      const value = dict[el.dataset.i18n];
+      if (value === undefined) return;
+      el.textContent = value;
+      // Translated nodes sit inside lang="zh-CN" containers in ja mode; label
+      // them with the page language so assistive tech reads them correctly.
+      if (code === 'zh') {
+        el.removeAttribute('lang');
+      } else {
+        el.setAttribute('lang', rootLang);
+      }
+    });
+
+    langButtons.forEach((btn) => {
+      const selected = btn.dataset.lang === code;
+      btn.setAttribute('aria-checked', String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+    });
+  }
+
+  function setLanguage(code, persist) {
+    const next = SUPPORTED_LANGS.indexOf(code) !== -1 ? code : 'zh';
+    applyLanguage(next);
+    if (persist) {
+      try {
+        window.localStorage.setItem(LANG_STORAGE_KEY, next);
+      } catch (err) {
+        /* storage may be unavailable (private mode); language still applies for the session */
+      }
+    }
+  }
+
+  const langArrowStep = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+  langButtons.forEach((btn, index) => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+    btn.addEventListener('keydown', (e) => {
+      const step = langArrowStep[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const nextIndex = (index + step + langButtons.length) % langButtons.length;
+      const target = langButtons[nextIndex];
+      setLanguage(target.dataset.lang, true);
+      target.focus();
+    });
+  });
+
+  // Restore the saved language (or default zh-CN) before first paint of the UI.
+  setLanguage(getStoredLang(), false);
+
   const scenes = {
     1: document.getElementById('scene-1'),
     2: document.getElementById('scene-2'),
