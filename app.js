@@ -41,8 +41,10 @@
   const SUPPORTED_LANGS = ['zh', 'ja'];
   const HTML_LANG = { zh: 'zh-CN', ja: 'ja' };
 
-  const i18nNodes = document.querySelectorAll('[data-i18n]');
-  const langButtons = document.querySelectorAll('.lang-btn');
+  const i18nNodes = Array.from(document.querySelectorAll('[data-i18n]'));
+  // Subtrees that stay Chinese in this phase; in ja mode they get an explicit lang="zh-CN".
+  const zhSubtreeNodes = Array.from(document.querySelectorAll('[data-zh-subtree]'));
+  const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
 
   function getStoredLang() {
     try {
@@ -55,13 +57,36 @@
 
   function applyLanguage(code) {
     const dict = I18N[code] || I18N.zh;
-    document.documentElement.lang = HTML_LANG[code] || HTML_LANG.zh;
+    const rootLang = HTML_LANG[code] || HTML_LANG.zh;
+    document.documentElement.lang = rootLang;
+
+    // Remaining Chinese copy must not be announced as Japanese: mark those
+    // subtrees explicitly, and clear the override back in zh mode.
+    zhSubtreeNodes.forEach((el) => {
+      if (code === 'zh') {
+        el.removeAttribute('lang');
+      } else {
+        el.setAttribute('lang', 'zh-CN');
+      }
+    });
+
     i18nNodes.forEach((el) => {
       const value = dict[el.dataset.i18n];
-      if (value !== undefined) el.textContent = value;
+      if (value === undefined) return;
+      el.textContent = value;
+      // Translated nodes sit inside lang="zh-CN" containers in ja mode; label
+      // them with the page language so assistive tech reads them correctly.
+      if (code === 'zh') {
+        el.removeAttribute('lang');
+      } else {
+        el.setAttribute('lang', rootLang);
+      }
     });
+
     langButtons.forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.lang === code));
+      const selected = btn.dataset.lang === code;
+      btn.setAttribute('aria-checked', String(selected));
+      btn.tabIndex = selected ? 0 : -1;
     });
   }
 
@@ -77,8 +102,18 @@
     }
   }
 
-  langButtons.forEach((btn) => {
+  const langArrowStep = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+  langButtons.forEach((btn, index) => {
     btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+    btn.addEventListener('keydown', (e) => {
+      const step = langArrowStep[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const nextIndex = (index + step + langButtons.length) % langButtons.length;
+      const target = langButtons[nextIndex];
+      setLanguage(target.dataset.lang, true);
+      target.focus();
+    });
   });
 
   // Restore the saved language (or default zh-CN) before first paint of the UI.

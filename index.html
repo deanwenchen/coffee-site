@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="stage-loader" class="stage-loader" aria-live="polite">
+  <div id="stage-loader" class="stage-loader" aria-live="polite" data-zh-subtree>
     <div class="loader-inner">
       <span class="loader-wordmark">KUMO ROASTERY</span>
       <span class="loader-note">正在展映京都町家胶片图层</span>
@@ -20,13 +20,13 @@
 
   <!-- Minimal corner header: hidden & inert at p = 0, revealed cleanly once scrolling begins -->
   <header id="corner-header" class="corner-header" inert>
-    <button type="button" id="brand-home" class="brand-wordmark" aria-label="返回顶部封面">
+    <button type="button" id="brand-home" class="brand-wordmark" lang="zh-CN" aria-label="返回顶部封面">
       KUMO ROASTERY
     </button>
     <div class="header-actions">
-      <div class="lang-toggle" role="group" aria-label="切换语言 / 言語切替">
-        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true" aria-label="以中文显示">中</button>
-        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" aria-label="日本語で表示">日</button>
+      <div class="lang-toggle" role="radiogroup" aria-label="界面语言 / 表示言語">
+        <button type="button" class="lang-btn" role="radio" data-lang="zh" lang="zh-CN" aria-checked="true" tabindex="0" aria-label="以中文显示">中</button>
+        <button type="button" class="lang-btn" role="radio" data-lang="ja" lang="ja" aria-checked="false" tabindex="-1" aria-label="日本語で表示">日</button>
       </div>
       <button type="button" class="btn-outline" data-open-dialog="menu-dialog" data-i18n="navMenu">当季豆单</button>
       <button type="button" class="btn-solid" data-open-dialog="reserve-dialog" data-i18n="navReserve">预约品鉴</button>
@@ -34,7 +34,7 @@
   </header>
 
   <!-- Fixed 16:9 overscan parallax stage -->
-  <main class="stage" aria-label="Kumo Roastery 京都手冲咖啡馆视差故事">
+  <main class="stage" data-zh-subtree aria-label="Kumo Roastery 京都手冲咖啡馆视差故事">
     <div class="stage-frame" id="stage-frame">
 
       <!-- SCENE 1: Kyoto Machiya Morning Cover (Z-Sandwiched Monumental Title) -->
@@ -126,7 +126,7 @@
 
   <!-- NATIVE DIALOG 1: Reservation Modal -->
   <dialog id="reserve-dialog" class="kumo-dialog" aria-labelledby="reserve-title">
-    <div class="dialog-shell">
+    <div class="dialog-shell" data-zh-subtree>
       <div class="dialog-head">
         <div>
           <h2 id="reserve-title">预约吧台手冲席位</h2>
@@ -208,7 +208,7 @@
 
   <!-- NATIVE DIALOG 2: Seasonal Coffee Menu Modal -->
   <dialog id="menu-dialog" class="kumo-dialog" aria-labelledby="menu-title">
-    <div class="dialog-shell">
+    <div class="dialog-shell" data-zh-subtree>
       <div class="dialog-head">
         <div>
           <h2 id="menu-title" data-i18n="menuTitle">当季直火手冲豆单</h2>

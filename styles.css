@@ -289,9 +289,11 @@ body {
   border-left: 1px solid rgba(28, 20, 16, 0.28);
 }
 
+/* Focus ring uses currentColor so it stays legible on both the cream
+   (theme-dark) and the amber/dark (theme-light) selected segments. */
 .lang-btn:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: -3px;
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .corner-header.theme-dark .lang-toggle {
@@ -300,11 +302,11 @@ body {
   background: rgba(243, 236, 224, 0.72);
 }
 
-.corner-header.theme-dark .lang-btn[aria-pressed="false"]:hover {
+.corner-header.theme-dark .lang-btn[aria-checked="false"]:hover {
   background: rgba(28, 20, 16, 0.08);
 }
 
-.corner-header.theme-dark .lang-btn[aria-pressed="true"] {
+.corner-header.theme-dark .lang-btn[aria-checked="true"] {
   background: var(--ink-dark);
   color: var(--ink-light);
 }
@@ -319,11 +321,11 @@ body {
   border-left-color: rgba(246, 239, 228, 0.28);
 }
 
-.corner-header.theme-light .lang-btn[aria-pressed="false"]:hover {
+.corner-header.theme-light .lang-btn[aria-checked="false"]:hover {
   background: rgba(246, 239, 228, 0.12);
 }
 
-.corner-header.theme-light .lang-btn[aria-pressed="true"] {
+.corner-header.theme-light .lang-btn[aria-checked="true"] {
   background: var(--amber);
   color: var(--ink-dark);
 }
