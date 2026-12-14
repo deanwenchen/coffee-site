@@ -12,6 +12,78 @@
   const header = document.getElementById('corner-header');
   const brandHome = document.getElementById('brand-home');
 
+  // Bilingual UI: zh-CN is the default; brand wordmark stays untranslated.
+  const I18N = {
+    zh: {
+      docTitle: 'Kumo Roastery · 京都小批量直火手冲咖啡馆',
+      coverSub: '京都鸭川西 · 小批量直火手冲',
+      navMenu: '当季豆单',
+      navReserve: '预约品鉴',
+      menuTitle: '当季直火手冲豆单',
+      bean1Title: '耶加雪菲 · 沃卡村日晒',
+      bean2Title: '粉红波旁 · 薇拉高原水洗',
+      bean3Title: '波奎特 · 高海拔水洗艺伎',
+      bean4Title: '京都冬日 · 町家季节拼配',
+    },
+    ja: {
+      docTitle: 'Kumo Roastery · 京都・小ロット直火ハンドドリップの珈琲店',
+      coverSub: '京都・鴨川西岸 ／ 小ロット直火ハンドドリップ',
+      navMenu: '今季の豆',
+      navReserve: '試飲のご予約',
+      menuTitle: '今季の直火ハンドドリップ豆',
+      bean1Title: 'イルガチェフェ・ウォカ村 ナチュラル',
+      bean2Title: 'ピンクブルボン・ウィラ高原 ウォッシュド',
+      bean3Title: 'ボケテ・高標高ウォッシュド ゲイシャ',
+      bean4Title: '京都の冬・町家シーズナルブレンド',
+    },
+  };
+  const LANG_STORAGE_KEY = 'kumo.lang';
+  const SUPPORTED_LANGS = ['zh', 'ja'];
+  const HTML_LANG = { zh: 'zh-CN', ja: 'ja' };
+
+  const i18nNodes = document.querySelectorAll('[data-i18n]');
+  const langButtons = document.querySelectorAll('.lang-btn');
+
+  function getStoredLang() {
+    try {
+      const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+      return SUPPORTED_LANGS.indexOf(stored) !== -1 ? stored : 'zh';
+    } catch (err) {
+      return 'zh';
+    }
+  }
+
+  function applyLanguage(code) {
+    const dict = I18N[code] || I18N.zh;
+    document.documentElement.lang = HTML_LANG[code] || HTML_LANG.zh;
+    i18nNodes.forEach((el) => {
+      const value = dict[el.dataset.i18n];
+      if (value !== undefined) el.textContent = value;
+    });
+    langButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === code));
+    });
+  }
+
+  function setLanguage(code, persist) {
+    const next = SUPPORTED_LANGS.indexOf(code) !== -1 ? code : 'zh';
+    applyLanguage(next);
+    if (persist) {
+      try {
+        window.localStorage.setItem(LANG_STORAGE_KEY, next);
+      } catch (err) {
+        /* storage may be unavailable (private mode); language still applies for the session */
+      }
+    }
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+  });
+
+  // Restore the saved language (or default zh-CN) before first paint of the UI.
+  setLanguage(getStoredLang(), false);
+
   const scenes = {
     1: document.getElementById('scene-1'),
     2: document.getElementById('scene-2'),

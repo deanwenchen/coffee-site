@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kumo Roastery · 京都小批量直火手冲咖啡馆</title>
+  <title data-i18n="docTitle">Kumo Roastery · 京都小批量直火手冲咖啡馆</title>
   <meta name="description" content="Kumo Roastery 位于京都鸭川西畔百年町家，每日清晨三公斤小锅直火烘焙，以九十一度京都软水手冲当季单品。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,8 +24,12 @@
       KUMO ROASTERY
     </button>
     <div class="header-actions">
-      <button type="button" class="btn-outline" data-open-dialog="menu-dialog">当季豆单</button>
-      <button type="button" class="btn-solid" data-open-dialog="reserve-dialog">预约品鉴</button>
+      <div class="lang-toggle" role="group" aria-label="切换语言 / 言語切替">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true" aria-label="以中文显示">中</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" aria-label="日本語で表示">日</button>
+      </div>
+      <button type="button" class="btn-outline" data-open-dialog="menu-dialog" data-i18n="navMenu">当季豆单</button>
+      <button type="button" class="btn-solid" data-open-dialog="reserve-dialog" data-i18n="navReserve">预约品鉴</button>
     </div>
   </header>
 
@@ -40,7 +44,7 @@
         <div class="cover-title-plane" id="s1-title-plane">
           <div class="cover-title-lockup">
             <h1 class="cover-title">KUMO ROASTERY</h1>
-            <p class="cover-sub">京都鸭川西 · 小批量直火手冲</p>
+            <p class="cover-sub" data-i18n="coverSub">京都鸭川西 · 小批量直火手冲</p>
           </div>
         </div>
 
@@ -207,7 +211,7 @@
     <div class="dialog-shell">
       <div class="dialog-head">
         <div>
-          <h2 id="menu-title">当季直火手冲豆单</h2>
+          <h2 id="menu-title" data-i18n="menuTitle">当季直火手冲豆单</h2>
           <p class="dialog-lead">全部豆款于京都町家店内的三公斤铸铁机每日现烘，养豆五日后上吧台出品。</p>
         </div>
         <button type="button" class="dialog-close" data-close-dialog aria-label="关闭豆单窗口">&times;</button>
@@ -216,7 +220,7 @@
       <div class="menu-list">
         <div class="menu-card">
           <div class="menu-card-top">
-            <h3>耶加雪菲 · 沃卡村日晒</h3>
+            <h3 data-i18n="bean1Title">耶加雪菲 · 沃卡村日晒</h3>
             <span class="menu-price">¥1,100</span>
           </div>
           <p class="menu-meta">埃塞俄比亚 · 浅烘 · 91°C 备前烧滤杯</p>
@@ -226,7 +230,7 @@
 
         <div class="menu-card">
           <div class="menu-card-top">
-            <h3>粉红波旁 · 薇拉高原水洗</h3>
+            <h3 data-i18n="bean2Title">粉红波旁 · 薇拉高原水洗</h3>
             <span class="menu-price">¥1,200</span>
           </div>
           <p class="menu-meta">哥伦比亚 · 浅中烘 · 90°C 细水流</p>
@@ -236,7 +240,7 @@
 
         <div class="menu-card">
           <div class="menu-card-top">
-            <h3>波奎特 · 高海拔水洗艺伎</h3>
+            <h3 data-i18n="bean3Title">波奎特 · 高海拔水洗艺伎</h3>
             <span class="menu-price">¥1,800</span>
           </div>
           <p class="menu-meta">巴拿马 · 浅烘 · 92°C 三段闷蒸</p>
@@ -246,7 +250,7 @@
 
         <div class="menu-card">
           <div class="menu-card-top">
-            <h3>京都冬日 · 町家季节拼配</h3>
+            <h3 data-i18n="bean4Title">京都冬日 · 町家季节拼配</h3>
             <span class="menu-price">¥950</span>
           </div>
           <p class="menu-meta">危地马拉与巴西 · 中烘 · 88°C 慢萃</p>
